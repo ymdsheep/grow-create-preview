@@ -1,4 +1,4 @@
-@import url(/grow-create-preview/assets/388c59119b-revision-16-design-sequence.css);
+@import url(/grow-create-preview/assets/67f6bdd2ad-revision-16-design-sequence.css);
 
 .sequence-track {
   --stage-top: clamp(14px, 10svh, 88px);
@@ -34,7 +34,7 @@
   border-bottom: 1px solid var(--rule);
   color: var(--accent);
   font-size: 11px;
-  font-weight: 720;
+  font-weight: var(--type-medium);
   white-space: nowrap;
 }
 

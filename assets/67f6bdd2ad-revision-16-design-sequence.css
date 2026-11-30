@@ -35,7 +35,7 @@
 
 .sequence-heading h2 {
   font-size: clamp(24px, 3.05vw, 46px);
-  font-weight: 790;
+  font-weight: var(--type-medium);
   letter-spacing: -.046em;
   line-height: 1.32;
   word-break: keep-all;
@@ -46,7 +46,7 @@
   flex-shrink: 0;
   color: var(--accent);
   font-size: 12px;
-  font-weight: 670;
+  font-weight: var(--type-medium);
 }
 
 .sequence-heading > span span { margin-left: 6px; }
@@ -86,7 +86,7 @@
   color: var(--accent);
   font-size: clamp(12px, 1.2vw, 16px);
   line-height: 1.4;
-  font-weight: 760;
+  font-weight: var(--type-medium);
 }
 
 .sequence-label span {
@@ -100,7 +100,7 @@
   margin: clamp(6px, 1.25vw, 18px) 0 clamp(4px, .7vw, 11px);
   font-size: clamp(15px, 2.35vw, 34px);
   line-height: 1.4;
-  font-weight: 770;
+  font-weight: var(--type-medium);
   letter-spacing: -.035em;
 }
 
@@ -127,7 +127,7 @@
 }
 
 .design-mark circle { fill: var(--accent); stroke: #ffffff; stroke-width: 2; }
-.design-mark text { fill: var(--accent); stroke: none; font-size: 18px; font-weight: 720; }
+.design-mark text { fill: var(--accent); stroke: none; font-size: 18px; font-weight: var(--type-medium); }
 .guide-dash, .guide-area { stroke-dasharray: 6 5; }
 .guide-area { fill: var(--accent); fill-opacity: .13; }
 

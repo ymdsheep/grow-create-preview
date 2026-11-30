@@ -29,7 +29,7 @@
   gap: 12px;
   font-size: 13px;
   line-height: 1.5;
-  font-weight: 720;
+  font-weight: var(--type-medium);
   letter-spacing: .07em;
   color: var(--accent);
 }
@@ -50,7 +50,7 @@
   margin-top: clamp(16px, 3vw, 36px);
   font-size: clamp(33px, 4.4vw, 72px);
   font-size: clamp(29px, 10.35cqi, 76px);
-  font-weight: 800;
+  font-weight: var(--type-medium);
   letter-spacing: -.069em;
   line-height: 1.15;
 }
@@ -61,7 +61,7 @@
   margin-top: clamp(16px, 2.2vw, 29px);
   font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.85;
-  font-weight: 530;
+  font-weight: var(--type-medium);
 }
 .design-links { display: flex; align-items: center; flex-wrap: wrap; gap: 5px clamp(12px, 2vw, 25px); margin-top: clamp(16px, 2.4vw, 31px); }
 .design-links a, .consultation-link, .design-sibling a {
@@ -72,7 +72,7 @@
   min-height: 44px;
   font-size: 14px;
   line-height: 1.45;
-  font-weight: 680;
+  font-weight: var(--type-medium);
 }
 .contact-primary { color: #ffffff; background: var(--accent); padding: 8px 15px; }
 .contact-primary:hover { background: var(--dark); }
@@ -96,7 +96,7 @@
   color: #515151;
   font-size: 11px;
 }
-.intro-figure figcaption span:first-child { font-size: 12px; font-weight: 670; letter-spacing: .07em; }
+.intro-figure figcaption span:first-child { font-size: 12px; font-weight: var(--type-medium); letter-spacing: .07em; }
 .design-section {
   display: grid;
   grid-template-columns: minmax(0, .82fr) minmax(0, 1.44fr);
@@ -108,7 +108,7 @@
 .design-section-header h2, .design-consultation h2 {
   margin: 13px 0 18px;
   font-size: clamp(31px, 4.1vw, 59px);
-  font-weight: 790;
+  font-weight: var(--type-medium);
   line-height: 1.24;
   letter-spacing: -.063em;
   text-wrap: balance;
@@ -131,12 +131,12 @@
 .offering-index { padding-top: .64em; color: var(--accent); }
 .offering h3, .point-list h3 {
   font-size: clamp(17px, 1.64vw, 25px);
-  font-weight: 750;
+  font-weight: var(--type-medium);
   line-height: 1.36;
   letter-spacing: -.045em;
 }
 .offering p, .point-list p { margin-top: 6px; font-size: 14px; line-height: 1.72; color: #4f4f4f; }
-.offering ul { list-style: none; margin: 0; padding: 1px 0 0; font-size: 14px; line-height: 1.55; font-weight: 650; }
+.offering ul { list-style: none; margin: 0; padding: 1px 0 0; font-size: 14px; line-height: 1.55; font-weight: var(--type-medium); }
 .offering li { position: relative; padding: 3px 4px 3px 13px; }
 .offering li + li { margin-top: 4px; }
 .offering li::before { content: ""; position: absolute; left: 1px; top: .83em; width: 4px; height: 4px; background: var(--accent); }
@@ -150,7 +150,7 @@
   padding-block: clamp(12px, 1.6vw, 21px);
   border-bottom: 1px solid var(--rule);
 }
-.point-part { color: var(--accent); padding-top: .31em; font-size: 12px; font-weight: 700; }
+.point-part { color: var(--accent); padding-top: .31em; font-size: 12px; font-weight: var(--type-medium); }
 .relationship-diagram { margin-top: 17px; }
 .relationship-diagram > summary, .reference-diagram > summary {
   min-height: 50px;
@@ -161,11 +161,11 @@
   color: var(--accent);
   cursor: pointer;
   font-size: 14px;
-  font-weight: 740;
+  font-weight: var(--type-medium);
   list-style: none;
 }
 .relationship-diagram > summary::-webkit-details-marker, .reference-diagram > summary::-webkit-details-marker { display: none; }
-.relationship-diagram > summary small { font-size: 11px; font-weight: 540; }
+.relationship-diagram > summary small { font-size: 11px; font-weight: var(--type-medium); }
 .relationship-diagram > summary::after, .reference-diagram > summary::after {
   content: "+";
   margin-left: auto;
@@ -183,7 +183,7 @@
   border: 0;
   border-bottom: 2px solid transparent;
   font-size: 13px;
-  font-weight: 680;
+  font-weight: var(--type-medium);
   cursor: pointer;
 }
 .diagram-options button[aria-pressed="true"] { color: var(--accent); border-bottom-color: currentColor; }
@@ -194,7 +194,7 @@
 .diagram-stills img { display: block; width: 100%; height: auto; background: var(--figure-paper); }
 .diagram-stills figcaption { padding: 4px 0; color: #4c4c4c; font-size: 11px; }
 .reference-diagram { margin-top: 8px; }
-.reference-diagram > summary { font-size: 12px; min-height: 44px; font-weight: 580; border-top: 1px solid var(--rule); }
+.reference-diagram > summary { font-size: 12px; min-height: 44px; font-weight: var(--type-medium); border-top: 1px solid var(--rule); }
 .reference-diagram .diagram-stills img { max-height: 210px; object-fit: contain; }
 .design-approach { align-items: start; }
 .design-intro + .design-approach { border-top: 1px solid var(--accent); }

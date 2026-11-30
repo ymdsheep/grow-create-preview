@@ -1,4 +1,4 @@
-import {DURATION,PLAYBACK_RATE,PLAYBACK_DURATION,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/d044204a28-hero-motion.mjs';
+import {DURATION,PLAYBACK_RATE,PLAYBACK_DURATION,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/8ddcdb6417-hero-motion.mjs';
 
 const root=document.querySelector('.hero--story');
 if(root){

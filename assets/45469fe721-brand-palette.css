@@ -8,9 +8,17 @@
   --line: #d3d5d7;
   --info-white: #ffffff;
   --info-meta: #595d63;
+  --review-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --type-regular: 400;
+  --type-medium: 500;
 }
 
-body { background: var(--paper); color: var(--ink); }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--review-sans);
+  font-weight: var(--type-regular);
+}
 
 svg.link-arrow {
   display: inline-block;
@@ -56,20 +64,45 @@ a > svg.link-arrow { margin-inline-start: .35em; }
 
 .hero-growth-art > ellipse { fill: #0b0d10; }
 
-/* The town is monochrome at rest. Colour appears on the selected group only. */
+/* The active group stays visible in monochrome. */
 .town-bubble[data-entry] { --paper-ink: #0b0d10; }
-body[data-entry="shop"] .town-bubble[data-entry="shop"] { --paper-ink: #2c644f; }
-body[data-entry="home"] .town-bubble[data-entry="home"] { --paper-ink: #426482; }
-body[data-entry="other"] .town-bubble[data-entry="other"] { --paper-ink: #785c38; }
+body[data-entry="shop"] .town-bubble[data-entry="shop"],
+body[data-entry="home"] .town-bubble[data-entry="home"],
+body[data-entry="other"] .town-bubble[data-entry="other"] { --paper-ink: #545454; }
 
 /* One coloured detail in each selected business drawing. */
 [data-center-sequence][data-active-step="exterior"] { --sequence-exterior-fill: #397859; }
 [data-center-sequence][data-active-step="interior"] { --sequence-interior-fill: #dba23b; }
 [data-center-sequence][data-active-step="signage"] { --sequence-signage-fill: #386e57; }
 
-/* Form errors retain a small semantic accent rather than a coloured panel. */
-.contact-form .form-error { color: #9b342b; }
-.state-message--error { background: #ffffff; color: #9b342b; border-color: #9b342b; }
+.contact-form .form-error { color: var(--ink); }
+.state-message--error { background: #ffffff; color: var(--ink); border-color: var(--ink); }
+
+.company-businesses > div + div { margin-top: .85em; }
+.company-businesses dd { margin: 0; }
+
+.location-map .site-location-map,
+.company-map .site-location-map {
+  display: block;
+  width: 100%;
+  height: clamp(225px, 22vw, 340px);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.map-tiles { filter: grayscale(1); }
+.location-map .map-actions,
+.company-map .map-actions {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.map-actions a { text-decoration: underline; text-underline-offset: .22em; }
+.map-provider { color: var(--quiet); }
 
 ::selection { background: #0b0d10; color: #ffffff; }
 html[data-hero-still] { scroll-behavior: auto; }

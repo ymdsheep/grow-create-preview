@@ -1,4 +1,4 @@
-@import url(/grow-create-preview/assets/494c60451d-revision-18-highlight-sequence.css);
+@import url(/grow-create-preview/assets/3040d6b968-revision-18-highlight-sequence.css);
 
 .design-identity {
   border-block-start: 1px solid var(--accent);
@@ -23,7 +23,7 @@
   display: flex;
   align-items: baseline;
   font-size: clamp(18px, 2.1vw, 27px);
-  font-weight: 750;
+  font-weight: var(--type-medium);
   line-height: 1.4;
 }
 
@@ -64,7 +64,7 @@
   margin-block-end: .22em;
   color: #0b0d10;
   font-size: clamp(12px, 1.05vw, 14px);
-  font-weight: 750;
+  font-weight: var(--type-medium);
 }
 
 .sequence-detail dd {
