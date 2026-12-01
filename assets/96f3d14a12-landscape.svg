@@ -22,7 +22,7 @@
     <g id="stepped-office">
       <path class="paper-base" d="M0 0V-112L65-124l30 12V0Z"/>
       <path class="gray-plane" d="M65-124l30 12V0H65Z"/>
-      <path class="line" d="M0 0V-112L65-124l30 12V0Z"/>
+      <path class="line" d="M0 0V-112L65-124l30 12V0"/>
       <path d="M18-116v-12l31-6 16 7v3M49-134v12M65-124V0" class="line"/>
       <path d="M0-106l65-12 30 12" class="fine small-detail"/>
       <path d="M10-96l16-3v15l-16 3ZM39-101l16-3v15l-16 3ZM75-100l11 4v15l-11-4ZM10-67l16-3v15l-16 3ZM39-72l16-3v15l-16 3ZM75-71l11 4v15l-11-4Z"/>
@@ -31,7 +31,7 @@
     <g id="corner-apartments">
       <path class="paper-base" d="M0 0v-107l36-14 68 11V0Z"/>
       <path class="gray-plane" d="M0 0v-107l36-14V0Z"/>
-      <path class="line" d="M0 0v-107l36-14 68 11V0Z"/>
+      <path class="line" d="M0 0v-107l36-14 68 11V0"/>
       <path d="M17-114v-12l21-8 29 5v13M38-134v13M36-121V0" class="line"/>
       <path d="M0-101l36-14 68 11" class="fine small-detail"/>
       <path d="M10-91l15-6v16l-15 6ZM46-100l17 3v15l-17-3ZM76-95l17 3v15l-17-3ZM10-61l15-6v16l-15 6ZM46-70l17 3v15l-17-3ZM76-65l17 3v15l-17-3Z"/>
@@ -40,7 +40,7 @@
     <g id="low-office">
       <path class="paper-base" d="M0 0v-71l68-10 27 10V0Z"/>
       <path class="gray-plane" d="M68-81l27 10V0H68Z"/>
-      <path class="line" d="M0 0v-71l68-10 27 10V0Z"/>
+      <path class="line" d="M0 0v-71l68-10 27 10V0"/>
       <path d="M16-74v-10l27-4 12 5v4M68-81V0" class="line"/>
       <path d="M9-58l14-2v15l-14 2ZM34-62l14-2v15l-14 2ZM76-61l11 4v15l-11-4Z"/>
       <path d="M9-32l14-2v14l-14 2ZM34-36l14-2v14l-14 2Z" class="small-detail"/>
@@ -48,29 +48,31 @@
     <g id="townhouse">
       <path class="paper-base" d="M3 0v-38l27-25 52 8 20 20V0Z"/>
       <path class="gray-plane" d="M30-63 82-55 102-35 57-38Z"/>
-      <path class="line" d="M3 0v-38l27-25 52 8 20 20V0Z"/>
+      <path class="line" d="M3 0v-38l27-25 52 8 20 20V0"/>
       <path d="M30-63l27 25 45 3M57-38V0" class="line"/>
       <path d="M15-32h15v13H15ZM34 0v-24h13V0M65-30l13 2v13l-13-2ZM86-27l10 1v12l-10-1Z"/>
     </g>
     <g id="gabled-home">
       <path class="paper-base" d="M2 0v-29l24-22 28 4 21 19V0Z"/>
       <path class="gray-plane" d="M26-51 54-47 75-28 50-29Z"/>
-      <path class="line" d="M2 0v-29l24-22 28 4 21 19V0Z"/>
+      <path class="line" d="M2 0v-29l24-22 28 4 21 19V0"/>
       <path d="M26-51l24 22 25 1M50-29V0" class="line"/>
       <path d="M10-24h13v11H10ZM31 0v-20h12V0"/>
       <path d="M57-22l12 1v10l-12-1Z" class="small-detail"/>
     </g>
     <g id="small-shop">
-      <path d="M0 0v-46l61-6 18 11V0Z"/>
-      <path d="M0-37l61-6 18 10M61-52V0" class="line"/>
-      <path d="M6-26l48-5v7L6-19Z" class="gray-surface"/>
-      <path d="M22-28v7m16-8v7" class="fine small-detail"/>
-      <path d="M10 0v-15l15-1.5V0M33-17l17-2v12l-17 2Z"/>
+      <path class="paper-base" d="M0 0v-46l61-7 18 10V0Z"/>
+      <path class="gray-plane" d="M61-53l18 10V0H61Z"/>
+      <path class="line" d="M0 0v-46l61-7 18 10V0M61-53V0"/>
+      <path d="M0-37l61-7 18 10" class="line"/>
+      <path d="M6-27l48-5.5v7L6-20Z" class="gray-surface"/>
+      <path d="M22-28.83v7m16-8.84v7" class="fine small-detail"/>
+      <path d="M10 0v-15l15-1.7V0M33-17l17-2v12l-17 2Z"/>
     </g>
     <g id="civic-hall">
       <path class="paper-base" d="M0 0v-38l12-10h62l15 12V0Z"/>
       <path class="gray-plane" d="M0-38l12-10h62l15 12v2H0Z"/>
-      <path class="line" d="M0 0v-38l12-10h62l15 12V0Z"/>
+      <path class="line" d="M0 0v-38l12-10h62l15 12V0"/>
       <path d="M0-34H89M19-48v-8h41v8" class="line"/>
       <path d="M9-22h13v12H9ZM30 0v-24h25V0M64-22h14v12H64Z"/>
       <path d="M43-24V0" class="fine small-detail"/>
@@ -78,20 +80,20 @@
     <g id="school-wing">
       <path class="paper-base" d="M0 0v-34h38v-17h21v17h43V0Z"/>
       <path class="gray-plane" d="M0-34h38v4H0ZM59-34h43v4H59Z"/>
-      <path class="line" d="M0 0v-34h38v-17h21v17h43V0Z"/>
+      <path class="line" d="M0 0v-34h38v-17h21v17h43V0"/>
       <path d="M-2-34h40m21 0h45M37-51h24M44 0v-17h9V0M9-25h15v12H9ZM69-25h19v12H69Z"/>
       <path d="M48-45v5l3 1" class="fine small-detail"/>
     </g>
     <g id="distant-home">
       <path class="paper-base" d="M0 0v-24l21-15 24 15V0Z"/>
       <path class="gray-plane" d="M0-24l21-15 24 15v3H0Z"/>
-      <path class="line" d="M0 0v-24l21-15 24 15V0Z"/>
+      <path class="line" d="M0 0v-24l21-15 24 15V0"/>
       <path d="M9-18h12v10H9ZM29 0v-16h9V0"/>
     </g>
     <g id="distant-pavilion">
       <path class="paper-base" d="M0 0v-24l10-10h45l11 10V0Z"/>
       <path class="gray-plane" d="M0-24l10-10h45l11 10v2H0Z"/>
-      <path class="line" d="M0 0v-24l10-10h45l11 10V0Z"/>
+      <path class="line" d="M0 0v-24l10-10h45l11 10V0"/>
       <path d="M11-17h17v10H11ZM39-17h16v10H39Z"/>
     </g>
     <g id="open-crown">
@@ -127,23 +129,21 @@
     <path id="hills" d="M437 760c46-9 61-24 90-24 36 0 72 24 103 18 26-5 42-16 66-16 31 0 55 15 82 15 31 0 58-18 90-19 37-2 67 16 93 15 29-1 51-16 82-16 32 0 61 18 90 16 34-2 56-16 91-15 43 2 76 25 108 25" class="fine small-detail"/>
 
     <g id="park-paths" class="line">
-      <path d="M18 797H632c23 0 45-4 67-11M1057 787c24 6 47 10 77 10h620"/>
       <path d="M20 826h102c61 0 112-2 147-13 28-9 24-13 3-16M1502 797c-19 4-24 11 4 17 40 9 100 12 158 12h90"/>
-      <path d="M520 825c79-9 144-25 203-41M1280 824c-73-8-155-21-211-35" class="fine"/>
     </g>
 
     <g id="distant-horizon">
-      <use href="#distant-home" transform="translate(610 791) scale(.88)"/>
-      <use href="#distant-pavilion" transform="translate(659 787) scale(.74)"/>
-      <use href="#distant-home" transform="translate(721 785) scale(.9)"/>
-      <use href="#civic-hall" transform="translate(787 785) scale(.77)"/>
-      <use href="#school-wing" transform="translate(973 785) scale(.75)"/>
-      <use href="#distant-pavilion" transform="translate(1064 787) scale(.75)"/>
-      <use href="#distant-home" transform="translate(1130 791) scale(.9)"/>
-      <use href="#slender-crown" transform="translate(709 785) scale(.26)"/>
-      <use href="#round-crown" transform="translate(772 785) scale(.29)" class="small-detail"/>
-      <use href="#slender-crown" transform="translate(953 785) scale(.27)"/>
-      <use href="#round-crown" transform="translate(1118 787) scale(.26)" class="small-detail"/>
+      <use href="#distant-home" transform="translate(610 797) scale(.88)"/>
+      <use href="#distant-pavilion" transform="translate(659 797) scale(.74)"/>
+      <use href="#distant-home" transform="translate(721 797) scale(.9)"/>
+      <use href="#civic-hall" transform="translate(787 797) scale(.77)"/>
+      <use href="#school-wing" transform="translate(973 797) scale(.75)"/>
+      <use href="#distant-pavilion" transform="translate(1064 797) scale(.75)"/>
+      <use href="#distant-home" transform="translate(1130 797) scale(.9)"/>
+      <use href="#slender-crown" transform="translate(709 797) scale(.26)"/>
+      <use href="#round-crown" transform="translate(772 797) scale(.29)" class="small-detail"/>
+      <use href="#slender-crown" transform="translate(953 797) scale(.27)"/>
+      <use href="#round-crown" transform="translate(1118 797) scale(.26)" class="small-detail"/>
     </g>
 
     <g id="main-street">
@@ -153,13 +153,15 @@
       <use href="#stepped-office" transform="translate(416 797) scale(.69)"/>
       <use href="#small-shop" transform="translate(496 797) scale(.68)" class="small-detail"/>
       <use href="#gabled-home" transform="translate(562 797) scale(.63)"/>
-      <use href="#townhouse" transform="translate(1190 797) scale(.71)"/>
-      <use href="#small-shop" transform="translate(1277 797) scale(.75)" class="small-detail"/>
-      <use href="#low-office" transform="translate(1350 797) scale(.76)"/>
-      <use href="#stepped-office" transform="translate(1431 797) scale(.66)"/>
-      <use href="#townhouse" transform="translate(1500 797) scale(.76)"/>
+      <use href="#townhouse" transform="translate(1264.55 797) scale(-.71 .71)"/>
+      <use href="#small-shop" transform="translate(1336.25 797) scale(-.75 .75)" class="small-detail"/>
+      <use href="#low-office" transform="translate(1422.2 797) scale(-.76 .76)"/>
+      <use href="#stepped-office" transform="translate(1493.7 797) scale(-.66 .66)"/>
+      <use href="#townhouse" transform="translate(1579.8 797) scale(-.76 .76)"/>
       <use href="#corner-apartments" transform="translate(1583 797) scale(1.02)"/>
     </g>
+
+    <path id="ground-line" class="line" d="M18 797H1754"/>
 
     <g id="street-trees">
       <use href="#slender-crown" transform="translate(218 797) scale(.36)" class="small-detail"/>
