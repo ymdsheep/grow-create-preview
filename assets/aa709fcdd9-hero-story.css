@@ -128,11 +128,6 @@
   filter: grayscale(1) contrast(2.2);
 }
 
-/* Keep the lighter ink strokes crisp when the full street scales down. */
-.hero-panorama > img {
-  filter: grayscale(1) brightness(.75) contrast(2.25);
-}
-
 .hero-tree-layer[data-tree-stage="mature"],
 .hero-person-pose[data-paper-pose="resting"] { opacity: 1; }
 
@@ -179,7 +174,6 @@ html[data-hero-story="complete"] .hero-tree-layer { will-change: auto; }
     --hero-art-width: min(92cqw, 490px);
     margin-top: 22px;
   }
-  .hero-panorama > img { filter: grayscale(1) brightness(.69) contrast(2.9); }
   .hero--story .hero-scroll { display: none; }
   .town-section .town-art { height: auto; min-height: 260px; }
 }
