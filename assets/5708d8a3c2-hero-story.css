@@ -1,0 +1,192 @@
+/* The drawing is registered to the 1774 × 887 approved hero composition. */
+.hero.hero--story {
+  --hero-title-top: clamp(36px, 4.34cqw, 80px);
+  --hero-lead-size: clamp(20px, 2.2cqw, 42px);
+  --hero-verb-size: clamp(50px, 5.9cqw, 108px);
+  --hero-verb-gap: clamp(8px, 1.2cqw, 22px);
+  --hero-scene-gap: clamp(26px, 2.8cqw, 53px);
+  container-type: inline-size;
+  min-height: 0;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  background: #fff;
+}
+
+.hero--story h1 {
+  position: relative;
+  padding: var(--hero-title-top) var(--gutter) 0;
+  text-align: center;
+}
+
+.hero--story .hero-lead,
+.hero--story .hero-verb {
+  position: static;
+  display: block;
+  margin: 0;
+  transform: none;
+}
+
+.hero--story .hero-lead {
+  font-size: var(--hero-lead-size);
+  font-weight: var(--type-regular);
+  line-height: 1.4;
+  letter-spacing: .025em;
+}
+
+.hero--story .hero-copy-line {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero--story .hero-verb {
+  margin-top: var(--hero-verb-gap);
+  font-size: var(--hero-verb-size);
+  font-weight: var(--type-medium);
+  line-height: 1.17;
+  letter-spacing: .025em;
+}
+
+.hero--story .hero-char {
+  animation: none !important;
+}
+
+.hero--story .hero-verb .hero-char {
+  -webkit-text-stroke: clamp(1px, .18vw, 3px) #fff;
+  paint-order: stroke fill;
+}
+
+.hero-scene {
+  /* Foreground crop spans x=510–1264 and y=328–887. */
+  --hero-title-height: calc(var(--hero-title-top) + var(--hero-lead-size) * 1.4
+    + var(--hero-verb-gap) + var(--hero-verb-size) * 1.17);
+  --hero-scene-height: min(100cqw * 559 / 1774, max(240px, 100cqw * 225 / 1774,
+    100svh - 132px - var(--hero-title-height) - var(--hero-scene-gap)));
+  --hero-art-width: calc(var(--hero-scene-height) * 754 / 559);
+  /* The foreground and panorama share the same horizon at y=788. */
+  --hero-town-bottom: calc(var(--hero-art-width) * 99 / 754 - 100cqw * 99 / 1774);
+  position: relative;
+  height: calc(var(--hero-art-width) * 559 / 754);
+  margin-top: var(--hero-scene-gap);
+  overflow: hidden;
+}
+
+.hero-panorama {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.hero-panorama > img {
+  position: absolute;
+  inset: auto 0 var(--hero-town-bottom);
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.hero--story .hero-art {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: var(--hero-art-width);
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  transform: translateX(-50%);
+  animation: none;
+  z-index: 1;
+  contain: layout paint style;
+}
+
+.hero-tree-layer,
+.hero-person-pose {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hero-tree-layer {
+  /* Original root point (860, 807) within the foreground crop. */
+  transform-origin: 46.419098% 85.688730%;
+  will-change: transform, opacity;
+}
+
+.hero-person-pose { will-change: opacity; }
+
+.hero-line-sprite {
+  position: absolute;
+  display: block;
+  max-width: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-line-sprite {
+  filter: grayscale(1) contrast(2.2);
+}
+
+/* Preserve the fine roof and window contours when the panorama is scaled down. */
+.hero-panorama > img {
+  filter: grayscale(1) brightness(.86) contrast(1.45);
+}
+
+.hero-tree-layer[data-tree-stage="mature"],
+.hero-person-pose[data-paper-pose="resting"] { opacity: 1; }
+
+.hero-seed { opacity: 0; }
+
+html[data-hero-story="pending"] .hero-panorama { clip-path: inset(0 50%); }
+html[data-hero-story="pending"] .hero-tree-layer,
+html[data-hero-story="pending"] .hero-person-pose,
+html[data-hero-story="pending"] .hero-char { opacity: 0; }
+html[data-hero-story="pending"] .hero-person-pose[data-paper-pose="planting"] { opacity: 1; }
+
+html[data-hero-story="still"] .hero-panorama,
+html[data-hero-story="still"] .hero-tree-layer,
+html[data-hero-story="complete"] .hero-panorama,
+html[data-hero-story="complete"] .hero-tree-layer { will-change: auto; }
+
+.hero--story .hero-scroll {
+  bottom: 18px;
+  z-index: 2;
+}
+
+.hero--story [hidden] { display: none !important; }
+
+/* The town illustration fills its section at the original aspect ratio. */
+.town-section { background: #fff; }
+.town-section .town-art { max-width: 1440px; width: 100%; margin-left: auto; margin-right: auto; }
+.town-canvas > svg { background: #fff; }
+
+@media (max-width: 700px) {
+  .hero--story h1 { padding-top: clamp(22px, 6cqw, 38px); }
+  .hero--story .hero-lead { font-size: clamp(16px, 4.8cqw, 24px); line-height: 1.5; }
+  .hero--story .hero-copy-line { display: block; }
+  .hero--story .hero-verb { font-size: clamp(44px, 12.6cqw, 76px); }
+  .hero-scene {
+    --hero-art-width: min(92cqw, 490px);
+    margin-top: 22px;
+  }
+  .hero--story .hero-scroll { display: none; }
+  .town-section .town-art { height: auto; min-height: 260px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panorama,
+  .hero-tree-layer,
+  .hero-person-pose { will-change: auto; }
+}
+
+@media print {
+  .hero-panorama { clip-path: none !important; }
+  .hero-tree-layer,
+  .hero-person-pose,
+  .hero-seed { opacity: 0 !important; }
+  .hero-tree-layer[data-tree-stage="mature"] { transform: none !important; }
+  .hero-char,
+  .hero-tree-layer[data-tree-stage="mature"],
+  .hero-person-pose[data-paper-pose="resting"] { opacity: 1 !important; }
+}

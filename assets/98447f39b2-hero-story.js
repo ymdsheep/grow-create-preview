@@ -1,28 +1,9 @@
-import {DURATION,PLAYBACK_RATE,PLAYBACK_DURATION,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/4a339dc6dd-hero-motion.mjs';
+import {DURATION,PLAYBACK_RATE,PLAYBACK_DURATION,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/9d6207786e-hero-motion.mjs';
 
 const root=document.querySelector('.hero--story');
 if(root){
  const html=document.documentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)'),animations=[];
- let finished=false,lastWidth=0;
- function sizeScene(){
-  const box=root.getBoundingClientRect(),width=Math.round(box.width);
-  if(!width||width===lastWidth)return;
-  lastWidth=width;
-  const naturalSize=Math.min(width,520);
-  root.style.setProperty('--growth-art-size',`${naturalSize}px`);
-  root.style.setProperty('--hero-town-height',`${Math.round(width*680/2172)}px`);
-  if(matchMedia('(max-width:700px)').matches){
-   // Budget against the first viewport, including the header and preview notice.
-   // Browser chrome height changes do not resize the scene during playback.
-   const current=root.getBoundingClientRect();
-   const fixedHeight=current.height-naturalSize;
-   const available=innerHeight-(current.top+scrollY)-fixedHeight-8;
-   const fittedSize=Math.max(160,Math.min(naturalSize,Math.floor(available)));
-   root.style.setProperty('--growth-art-size',`${fittedSize}px`);
-  }
- }
- sizeScene();
- window.addEventListener('resize',sizeScene,{passive:true});
+ let finished=false;
  const finish=(mode='still')=>{
   finished=true;clearTimeout(window.__growStoryFallback36);html.dataset.heroStory=mode;
   if(mode==='complete'){
