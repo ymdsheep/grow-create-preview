@@ -4,7 +4,14 @@ export const TREE_GROWTH=Object.freeze({start:1500,end:10200});
 export const TREE_HEIGHTS=Object.freeze([216,552,813,1126]);
 const clamp=value=>Math.max(0,Math.min(1,value));
 export const smooth=value=>{const p=clamp(value);return p*p*(3-2*p);};
-export function treeHeight(time){return 1126*smooth((time-TREE_GROWTH.start)/(TREE_GROWTH.end-TREE_GROWTH.start));}
+const SPROUT_START_SCALE = .52;
+const SPROUT_GROWTH_SHARE = .34;
+
+export function treeHeight(time) {
+ const progress = (time - TREE_GROWTH.start) / (TREE_GROWTH.end - TREE_GROWTH.start);
+ const sproutScale = SPROUT_START_SCALE + (1 - SPROUT_START_SCALE) * smooth(progress / SPROUT_GROWTH_SHARE);
+ return TREE_HEIGHTS[3] * smooth(progress) * sproutScale;
+}
 export function treeWeights(time){const h=treeHeight(time),a=smooth((h-175)/110),b=smooth((h-470)/170),c=smooth((h-760)/170);return[1-a,a-b,b-c,c];}
 export function seedOpacity(time){return smooth((time-500)/300)*(1-smooth((time-1500)/500));}
 export function townProgress(time){return smooth((time-TOWN.start)/(TOWN.end-TOWN.start));}
