@@ -150,8 +150,17 @@ html[data-hero-story="complete"] .hero-panorama,
 html[data-hero-story="complete"] .hero-tree-layer { will-change: auto; }
 
 .hero--story .hero-scroll {
-  bottom: 18px;
+  bottom: 8px;
+  gap: 8px;
+  line-height: 1;
+  writing-mode: horizontal-tb;
   z-index: 2;
+}
+
+.hero--story .hero-scroll b { font-size: 14px; }
+
+@media (min-width: 701px) {
+  .hero.hero--story { padding-bottom: 14px; }
 }
 
 .hero--story [hidden] { display: none !important; }
@@ -172,6 +181,21 @@ html[data-hero-story="complete"] .hero-tree-layer { will-change: auto; }
   }
   .hero--story .hero-scroll { display: none; }
   .town-section .town-art { height: auto; min-height: 260px; }
+}
+
+/* Point at the two foreground buildings from below when the drawing is narrow. */
+@media (max-width: 900px) {
+  .town-section .town-art { height: auto; padding-bottom: 44px; }
+
+  .town-bubble:is([data-entry="shop"], [data-entry="home"]) {
+    top: calc(100% - 3px);
+    transform: translateX(-50%);
+  }
+
+  .town-bubble:is([data-entry="shop"], [data-entry="home"]) > .paper-bubble-shape {
+    inset: -9px 0 auto;
+    transform: scaleY(-1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
