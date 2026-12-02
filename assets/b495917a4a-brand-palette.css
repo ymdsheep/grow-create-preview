@@ -64,11 +64,13 @@ a > svg.link-arrow { margin-inline-start: .35em; }
 
 .hero-growth-art > ellipse { fill: #0b0d10; }
 
-/* The active group stays visible in monochrome. */
-.town-bubble[data-entry] { --paper-ink: #0b0d10; }
-body[data-entry="shop"] .town-bubble[data-entry="shop"],
-body[data-entry="home"] .town-bubble[data-entry="home"],
-body[data-entry="other"] .town-bubble[data-entry="other"] { --paper-ink: #545454; }
+/* Pair the focused or hovered buildings with their label. */
+body[data-entry="shop"] .town-bubble[data-entry="shop"] > span:first-of-type,
+body[data-entry="home"] .town-bubble[data-entry="home"] > span:first-of-type,
+body[data-entry="other"] .town-bubble[data-entry="other"] > span:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 
 /* One coloured detail in each selected business drawing. */
 [data-center-sequence][data-active-step="exterior"] { --sequence-exterior-fill: #397859; }
