@@ -64,10 +64,10 @@ a > svg.link-arrow { margin-inline-start: .35em; }
 
 .hero-growth-art > ellipse { fill: #0b0d10; }
 
-/* Match the label to the tone of the targeted buildings. */
-body[data-entry="shop"] .town-bubble[data-entry="shop"],
-body[data-entry="home"] .town-bubble[data-entry="home"],
-body[data-entry="other"] .town-bubble[data-entry="other"] { --paper-ink: #545454; }
+/* Match each label to the color of its buildings. */
+body[data-entry="shop"] .town-bubble[data-entry="shop"] { --paper-ink: #2c644f; }
+body[data-entry="home"] .town-bubble[data-entry="home"] { --paper-ink: #426482; }
+body[data-entry="other"] .town-bubble[data-entry="other"] { --paper-ink: #785c38; }
 
 /* One coloured detail in each selected business drawing. */
 [data-center-sequence][data-active-step="exterior"] { --sequence-exterior-fill: #397859; }
