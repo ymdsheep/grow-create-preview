@@ -58,9 +58,7 @@ a > svg.link-arrow { margin-inline-start: .35em; }
 .hero-growing-tree { filter: url(#paper-tree-tone); }
 
 .hero-growth-person,
-.sequence-drawing image,
-.location-map image,
-.company-map image { filter: grayscale(1); }
+.sequence-drawing image { filter: grayscale(1); }
 
 .hero-growth-art > ellipse { fill: #0b0d10; }
 
@@ -82,13 +80,16 @@ body[data-entry="other"] .town-bubble[data-entry="other"] { --paper-ink: #785c38
 
 .location-map .site-location-map,
 .company-map .site-location-map {
-  display: block;
+  position: relative;
   width: 100%;
   height: clamp(225px, 22vw, 340px);
   border: 1px solid var(--line);
-  background: #fff;
+  background: #f5f5f5;
 }
-.map-tiles { filter: grayscale(1); }
+.map-canvas { position: absolute; inset: 0; visibility: hidden; }
+.map-fallback { display: grid; place-items: center; height: 100%; margin: 0; padding: 16px; font-size: 13px; }
+[data-map-ready] .map-canvas { visibility: visible; }
+[data-map-ready] .map-fallback { visibility: hidden; }
 .location-map .map-actions,
 .company-map .map-actions {
   display: flex;
@@ -101,7 +102,6 @@ body[data-entry="other"] .town-bubble[data-entry="other"] { --paper-ink: #785c38
   line-height: 1.7;
 }
 .map-actions a { text-decoration: underline; text-underline-offset: .22em; }
-.map-provider { color: var(--quiet); }
 
 ::selection { background: #0b0d10; color: #ffffff; }
 html[data-hero-still] { scroll-behavior: auto; }
