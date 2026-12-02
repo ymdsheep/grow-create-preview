@@ -63,8 +63,8 @@
   --hero-scene-height: min(100cqw * 559 / 1774, max(240px, 100cqw * 225 / 1774,
     100svh - 132px - var(--hero-title-height) - var(--hero-scene-gap)));
   --hero-art-width: calc(var(--hero-scene-height) * 754 / 559);
-  /* Align the panorama’s y=469 ground line to the foreground horizon. */
-  --hero-town-bottom: calc(var(--hero-art-width) * 99 / 754 - 100cqw * 255 / 2172);
+  /* Align the panorama’s y=468 ground line to the foreground horizon. */
+  --hero-town-bottom: calc(var(--hero-art-width) * 99 / 754 - 100cqw * 256 / 2172);
   position: relative;
   height: calc(var(--hero-art-width) * 559 / 754);
   margin-top: var(--hero-scene-gap);
@@ -86,6 +86,8 @@
   width: 100%;
   height: auto;
   max-width: none;
+  /* Match the white page while retaining the antialiasing of the fine contours. */
+  filter: grayscale(1) contrast(1.14);
 }
 
 .hero--story .hero-art {
