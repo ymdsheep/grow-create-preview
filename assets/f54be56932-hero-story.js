@@ -1,4 +1,4 @@
-import {DURATION,TOWN,PLAYBACK_RATE,PLAYBACK_DURATION,COPY_EXIT,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/e300c344ff-hero-motion.mjs';
+import {DURATION,TOWN,PLAYBACK_RATE,PLAYBACK_DURATION,COPY_EXIT,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/d4b1c2ee67-hero-motion.mjs';
 
 const root=document.querySelector('.hero--story');
 if(root){
@@ -27,10 +27,10 @@ if(root){
    root.querySelectorAll('[data-tree-stage]').forEach((tree,i)=>play(tree,times.map(t=>({offset:t/DURATION,opacity:treeWeights(t)[i],transform:`translate3d(0,0,0) scale(${treeScale(i,t)})`}))));
    play(root.querySelector('.hero-seed'),times.map(t=>({offset:t/DURATION,opacity:seedOpacity(t)})));
    play(root.querySelector('.hero-panorama'),times.map(t=>{const inset=(1-townProgress(t))*50;return{offset:t/DURATION,clipPath:`inset(0 ${inset}% 0 ${inset}%)`};}));
-   const revealCopy = (selector, phase, lift) => {
+   const copyDelay = character => parseFloat(character.style.getPropertyValue('--char-delay')) || 0;
+   const revealCopy = (selector, phase, lift, offsetFor = copyDelay) => {
     const characters = [...root.querySelectorAll(selector)];
-    const delays = characters.map(character => parseFloat(character.style.getPropertyValue('--char-delay')) || 0);
-    const timings = characterTimings(phase, delays);
+    const timings = characterTimings(phase, characters.map(offsetFor));
     characters.forEach((character, index) => {
      const { start, end } = timings[index];
      play(character, [
@@ -49,8 +49,7 @@ if(root){
    revealCopy('.hero-verb .hero-copy-first .hero-char', 'opening', .22);
    exitCopy('.hero-lead .hero-copy-first', COPY_EXIT.lead, .20);
    exitCopy('.hero-verb .hero-copy-first', COPY_EXIT.verb, .14);
-   revealCopy('.hero-lead .hero-copy-last .hero-char:not(.hero-copy-particle)', 'closingLead', .23);
-   revealCopy('.hero-lead .hero-copy-particle', 'particle', .20);
+   revealCopy('.hero-lead .hero-copy-last .hero-char', 'closingLead', .23, (_, index) => index);
    revealCopy('.hero-verb .hero-copy-last .hero-char', 'verb', .25);
    play(root.querySelector('.hero-hairline'), [
     { opacity: 0, transform: 'scaleX(0)' },

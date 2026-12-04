@@ -37,8 +37,8 @@ const closingFade = 650 * PLAYBACK_RATE;
 const COPY_PHASES = {
  intro: { start: 500, fade: leadFade },
  opening: { start: 1350 * PLAYBACK_RATE, end: 2080 * PLAYBACK_RATE, fade: 390 * PLAYBACK_RATE },
- closingLead: { start: closingLeadStart, end: TOWN.start, fade: leadFade },
- particle: { start: TOWN.start, fade: closingFade },
+ // The final lead character begins as the panorama opens, with the same fade as the rest.
+ closingLead: { start: closingLeadStart, end: TOWN.start + leadFade, fade: leadFade },
  verb: { start: TOWN.start, end: TOWN.end, fade: closingFade }
 };
 
