@@ -25,8 +25,14 @@ export function treeScale(index,time){return Math.max(.00001,Math.min(treeHeight
 export const PLAYBACK_RATE=2;
 export const PLAYBACK_DURATION=DURATION/PLAYBACK_RATE;
 
-// Restore real-time glyph spacing; keep the existing phase starts on the story clock.
-export const COPY_START=Object.freeze({intro:500,verb:1450*PLAYBACK_RATE});
+// Hold the opening message, then leave the shared words in place during the fade.
+export const COPY_CHANGE=Object.freeze({start:3100*PLAYBACK_RATE,end:3420*PLAYBACK_RATE});
+export const COPY_START=Object.freeze({
+ intro:500,
+ opening:1450*PLAYBACK_RATE,
+ particle:COPY_CHANGE.end,
+ verb:COPY_CHANGE.end+70*PLAYBACK_RATE
+});
 export const COPY_FADE_MS=290;
 export function characterTimings(phase,delays){
  if(!delays.length)return[];

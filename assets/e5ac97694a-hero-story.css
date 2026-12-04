@@ -39,6 +39,21 @@
   white-space: nowrap;
 }
 
+.hero-copy-switch {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-copy-first {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
 .hero--story .hero-verb {
   margin-top: var(--hero-verb-gap);
   font-size: var(--hero-verb-size);
@@ -203,6 +218,7 @@ html[data-hero-story="complete"] .hero-tree-layer { will-change: auto; }
 
 @media print {
   .hero-panorama { clip-path: none !important; }
+  .hero-copy-first { opacity: 0 !important; }
   .hero-tree-layer,
   .hero-person-pose,
   .hero-seed { opacity: 0 !important; }
