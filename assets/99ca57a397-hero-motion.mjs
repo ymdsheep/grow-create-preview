@@ -17,7 +17,7 @@ export function seedOpacity(time){return smooth((time-500)/300)*(1-smooth((time-
 export function townProgress(time){return smooth((time-TOWN.start)/(TOWN.end-TOWN.start));}
 const POSE_WINDOWS={planting:[0,0,1500,1800],watering:[1500,1800,5100,5400],watching:[5100,5400,8200,8500],resting:[8200,8500,DURATION,DURATION]};
 export function poseOpacity(name,time){const[start,full,fade,end]=POSE_WINDOWS[name],incoming=full===start?1:smooth((time-start)/(full-start)),outgoing=end===fade?0:smooth((time-fade)/(end-fade));return incoming*(1-outgoing);}
-export function sampleTimes(){const values=new Set([0,DURATION,500,800,1500,1800,2000,5100,5400,8200,8500,10200,11000]);for(let t=0;t<DURATION;t+=80)values.add(t);return[...values].sort((a,b)=>a-b);}
+export function sampleTimes(){const values=new Set([0,DURATION,500,800,1500,1800,2000,5100,5400,8200,8500,10200,TOWN.start]);for(let t=0;t<DURATION;t+=80)values.add(t);return[...values].sort((a,b)=>a-b);}
 
 export function treeScale(index,time){return Math.max(.00001,Math.min(treeHeight(time),[285,640,930,1126][index])/TREE_HEIGHTS[index]);}
 
@@ -25,13 +25,13 @@ export function treeScale(index,time){return Math.max(.00001,Math.min(treeHeight
 export const PLAYBACK_RATE=2;
 export const PLAYBACK_DURATION=DURATION/PLAYBACK_RATE;
 
-// Hold the opening message, then leave the shared words in place during the fade.
-export const COPY_CHANGE=Object.freeze({start:3100*PLAYBACK_RATE,end:3420*PLAYBACK_RATE});
+// Fade the opening words just before the closing words and panorama begin.
+export const COPY_CHANGE=Object.freeze({start:TOWN.start-320*PLAYBACK_RATE,end:TOWN.start});
 export const COPY_START=Object.freeze({
  intro:500,
  opening:1450*PLAYBACK_RATE,
- particle:COPY_CHANGE.end,
- verb:COPY_CHANGE.end+70*PLAYBACK_RATE
+ particle:TOWN.start,
+ verb:TOWN.start
 });
 export const COPY_FADE_MS=290;
 export function characterTimings(phase,delays){
