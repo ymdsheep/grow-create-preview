@@ -45,6 +45,11 @@
   white-space: nowrap;
 }
 
+.hero-lead .hero-copy-switch,
+.hero-lead .hero-copy-last {
+  display: block;
+}
+
 .hero-copy-first {
   position: absolute;
   inset: 0;

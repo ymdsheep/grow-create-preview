@@ -1,4 +1,4 @@
-import {DURATION,PLAYBACK_RATE,PLAYBACK_DURATION,COPY_CHANGE,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/b25c0bdbe1-hero-motion.mjs';
+import {DURATION,PLAYBACK_RATE,PLAYBACK_DURATION,COPY_CHANGE,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/ac42a5c12e-hero-motion.mjs';
 
 const root=document.querySelector('.hero--story');
 if(root){
@@ -34,14 +34,15 @@ if(root){
      play(character,[{opacity:0},{opacity:1}],{duration:end-start,delay:start,easing:'cubic-bezier(.2,.65,.3,1)'});
     });
    };
-   revealCopy('.hero-lead .hero-char:not(.hero-copy-last .hero-char)','intro');
+   revealCopy('.hero-lead .hero-copy-first .hero-char','intro');
    revealCopy('.hero-verb .hero-copy-first .hero-char','opening');
    root.querySelectorAll('.hero-copy-first').forEach(part=>play(part,[{opacity:1},{opacity:0}],{
     duration:COPY_CHANGE.end-COPY_CHANGE.start,
     delay:COPY_CHANGE.start,
     easing:'ease-in-out'
    }));
-   revealCopy('.hero-lead .hero-copy-last .hero-char','particle');
+   revealCopy('.hero-lead .hero-copy-last .hero-char:not(.hero-copy-particle)','closingLead');
+   revealCopy('.hero-lead .hero-copy-particle','particle');
    revealCopy('.hero-verb .hero-copy-last .hero-char','verb');
    html.dataset.heroStoryStarted=String(Date.now());html.dataset.heroStoryDuration=String(PLAYBACK_DURATION);html.dataset.heroStory='playing';
    if(html.hasAttribute('data-hero-review-ms')){const time=Number(html.dataset.heroReviewMs);animations.forEach(a=>{a.pause();a.currentTime=time*a.playbackRate;});html.dataset.heroStory='review';return;}

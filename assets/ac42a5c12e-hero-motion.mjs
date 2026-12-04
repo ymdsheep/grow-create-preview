@@ -25,13 +25,20 @@ export function treeScale(index,time){return Math.max(.00001,Math.min(treeHeight
 export const PLAYBACK_RATE=2;
 export const PLAYBACK_DURATION=DURATION/PLAYBACK_RATE;
 
-// Fade the opening words just before the closing words and panorama begin.
-export const COPY_CHANGE=Object.freeze({start:TOWN.start-320*PLAYBACK_RATE,end:TOWN.start});
+// Give the closing lead time to appear before the particle, verb and panorama begin.
+const CLOSING_LEAD_MS=1310;
+const closingLeadStart=TOWN.start-CLOSING_LEAD_MS*PLAYBACK_RATE;
+export const COPY_CHANGE=Object.freeze({start:closingLeadStart-320*PLAYBACK_RATE,end:closingLeadStart});
 export const COPY_START=Object.freeze({
  intro:500,
  opening:1450*PLAYBACK_RATE,
+ closingLead:closingLeadStart,
  particle:TOWN.start,
  verb:TOWN.start
+});
+const COPY_END=Object.freeze({
+ closingLead:TOWN.start,
+ verb:TOWN.end
 });
 export const COPY_FADE_MS=290;
 const CLOSING_FADE_MS=650;
@@ -42,12 +49,13 @@ export function characterTimings(phase, delays) {
  const closing = phase === 'particle' || phase === 'verb';
  const fade = (closing ? CLOSING_FADE_MS : COPY_FADE_MS) * PLAYBACK_RATE;
  const span = delays.at(-1) - origin;
- // Fit the stagger into the panorama window, leaving the final character time to fade in.
- const staggerScale = phase === 'verb' && span > 0
-  ? (TOWN.end - TOWN.start - fade) / span
+ const phaseStart = COPY_START[phase];
+ const phaseEnd = COPY_END[phase];
+ const staggerScale = phaseEnd !== undefined && span > 0
+  ? (phaseEnd - phaseStart - fade) / span
   : PLAYBACK_RATE;
  return delays.map(delay => {
-  const start = COPY_START[phase] + (delay - origin) * staggerScale;
+  const start = phaseStart + (delay - origin) * staggerScale;
   return { start, end: start + fade };
  });
 }

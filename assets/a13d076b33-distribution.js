@@ -1,4 +1,4 @@
-import {assemblyTransform, placementForScroll} from '/grow-create-preview/assets/4c271b5944-distribution-math.mjs';
+import {assemblyTransform, placementForScroll} from '/grow-create-preview/assets/5b89a8ce3c-distribution-math.mjs';
 
 const sequence = document.querySelector('[data-design-distribution]');
 if (sequence) {
