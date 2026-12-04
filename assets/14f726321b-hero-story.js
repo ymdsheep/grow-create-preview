@@ -1,4 +1,4 @@
-import {DURATION,PLAYBACK_RATE,PLAYBACK_DURATION,COPY_CHANGE,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/ac42a5c12e-hero-motion.mjs';
+import {DURATION,TOWN,PLAYBACK_RATE,PLAYBACK_DURATION,COPY_EXIT,treeWeights,treeScale,seedOpacity,townProgress,poseOpacity,sampleTimes,characterTimings} from '/grow-create-preview/assets/e300c344ff-hero-motion.mjs';
 
 const root=document.querySelector('.hero--story');
 if(root){
@@ -27,23 +27,35 @@ if(root){
    root.querySelectorAll('[data-tree-stage]').forEach((tree,i)=>play(tree,times.map(t=>({offset:t/DURATION,opacity:treeWeights(t)[i],transform:`translate3d(0,0,0) scale(${treeScale(i,t)})`}))));
    play(root.querySelector('.hero-seed'),times.map(t=>({offset:t/DURATION,opacity:seedOpacity(t)})));
    play(root.querySelector('.hero-panorama'),times.map(t=>{const inset=(1-townProgress(t))*50;return{offset:t/DURATION,clipPath:`inset(0 ${inset}% 0 ${inset}%)`};}));
-   const revealCopy=(selector,phase)=>{
-    const characters=[...root.querySelectorAll(selector)],delays=characters.map(character=>parseFloat(character.style.getPropertyValue('--char-delay'))||0),timings=characterTimings(phase,delays);
-    characters.forEach((character,index)=>{
-     const {start,end}=timings[index];
-     play(character,[{opacity:0},{opacity:1}],{duration:end-start,delay:start,easing:'cubic-bezier(.2,.65,.3,1)'});
+   const revealCopy = (selector, phase, lift) => {
+    const characters = [...root.querySelectorAll(selector)];
+    const delays = characters.map(character => parseFloat(character.style.getPropertyValue('--char-delay')) || 0);
+    const timings = characterTimings(phase, delays);
+    characters.forEach((character, index) => {
+     const { start, end } = timings[index];
+     play(character, [
+      { opacity: 0, transform: `translateY(${lift}em)` },
+      { opacity: 1, transform: 'none' }
+     ], { duration: end - start, delay: start, easing: 'cubic-bezier(.22,.64,.32,1)' });
     });
    };
-   revealCopy('.hero-lead .hero-copy-first .hero-char','intro');
-   revealCopy('.hero-verb .hero-copy-first .hero-char','opening');
-   root.querySelectorAll('.hero-copy-first').forEach(part=>play(part,[{opacity:1},{opacity:0}],{
-    duration:COPY_CHANGE.end-COPY_CHANGE.start,
-    delay:COPY_CHANGE.start,
-    easing:'ease-in-out'
-   }));
-   revealCopy('.hero-lead .hero-copy-last .hero-char:not(.hero-copy-particle)','closingLead');
-   revealCopy('.hero-lead .hero-copy-particle','particle');
-   revealCopy('.hero-verb .hero-copy-last .hero-char','verb');
+   const exitCopy = (selector, { start, end }, lift) => {
+    play(root.querySelector(selector), [
+     { opacity: 1, transform: 'none' },
+     { opacity: 0, transform: `translateY(-${lift}em)` }
+    ], { duration: end - start, delay: start, easing: 'ease-in-out' });
+   };
+   revealCopy('.hero-lead .hero-copy-first .hero-char', 'intro', .23);
+   revealCopy('.hero-verb .hero-copy-first .hero-char', 'opening', .22);
+   exitCopy('.hero-lead .hero-copy-first', COPY_EXIT.lead, .20);
+   exitCopy('.hero-verb .hero-copy-first', COPY_EXIT.verb, .14);
+   revealCopy('.hero-lead .hero-copy-last .hero-char:not(.hero-copy-particle)', 'closingLead', .23);
+   revealCopy('.hero-lead .hero-copy-particle', 'particle', .20);
+   revealCopy('.hero-verb .hero-copy-last .hero-char', 'verb', .25);
+   play(root.querySelector('.hero-hairline'), [
+    { opacity: 0, transform: 'scaleX(0)' },
+    { opacity: 1, transform: 'scaleX(1)' }
+   ], { delay: TOWN.start, duration: TOWN.end - TOWN.start, easing: 'ease-in-out' });
    html.dataset.heroStoryStarted=String(Date.now());html.dataset.heroStoryDuration=String(PLAYBACK_DURATION);html.dataset.heroStory='playing';
    if(html.hasAttribute('data-hero-review-ms')){const time=Number(html.dataset.heroReviewMs);animations.forEach(a=>{a.pause();a.currentTime=time*a.playbackRate;});html.dataset.heroStory='review';return;}
    if(html.hasAttribute('data-hero-frame-metrics')){

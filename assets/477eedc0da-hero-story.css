@@ -1,10 +1,11 @@
 /* The drawing is registered to the 1774 × 887 approved hero composition. */
 .hero.hero--story {
-  --hero-title-top: clamp(36px, 4.34cqw, 80px);
-  --hero-lead-size: clamp(20px, 2.2cqw, 42px);
-  --hero-verb-size: clamp(50px, 5.9cqw, 108px);
-  --hero-verb-gap: clamp(8px, 1.2cqw, 22px);
-  --hero-scene-gap: clamp(26px, 2.8cqw, 53px);
+  --hero-title-top: clamp(34px, 4.05cqw, 76px);
+  --hero-lead-size: clamp(16px, calc(13px + 1.25cqw), 42px);
+  --hero-verb-size: clamp(46px, calc(34px + 4cqw), 118px);
+  --hero-verb-gap: clamp(9px, 1cqw, 20px);
+  --hero-verb-line: 1.12;
+  --hero-scene-gap: clamp(28px, 2.65cqw, 51px);
   container-type: inline-size;
   min-height: 0;
   height: auto;
@@ -31,7 +32,7 @@
   font-size: var(--hero-lead-size);
   font-weight: var(--type-regular);
   line-height: 1.4;
-  letter-spacing: .025em;
+  letter-spacing: .045em;
 }
 
 .hero--story .hero-copy-line {
@@ -63,11 +64,21 @@
   margin-top: var(--hero-verb-gap);
   font-size: var(--hero-verb-size);
   font-weight: var(--type-medium);
-  line-height: 1.17;
-  letter-spacing: .025em;
+  line-height: var(--hero-verb-line);
+  letter-spacing: .03em;
+}
+
+.hero-verb .hero-copy-first {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .84em;
+  font-weight: var(--type-regular);
+  letter-spacing: .065em;
 }
 
 .hero--story .hero-char {
+  display: inline-block;
   animation: none !important;
 }
 
@@ -76,10 +87,22 @@
   paint-order: stroke fill;
 }
 
+.hero-hairline {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  width: clamp(28px, 4.2cqw, 58px);
+  height: 1px;
+  margin-inline: auto;
+  background: currentColor;
+  transform-origin: center;
+  pointer-events: none;
+}
+
 .hero-scene {
   /* Foreground crop spans x=510–1264 and y=328–887. */
   --hero-title-height: calc(var(--hero-title-top) + var(--hero-lead-size) * 1.4
-    + var(--hero-verb-gap) + var(--hero-verb-size) * 1.17);
+    + var(--hero-verb-gap) + var(--hero-verb-size) * var(--hero-verb-line));
   --hero-scene-height: min(100cqw * 559 / 1774, max(240px, 100cqw * 225 / 1774,
     100svh - 132px - var(--hero-title-height) - var(--hero-scene-gap)));
   --hero-art-width: calc(var(--hero-scene-height) * 754 / 559);
@@ -158,6 +181,7 @@
 html[data-hero-story="pending"] .hero-panorama { clip-path: inset(0 50%); }
 html[data-hero-story="pending"] .hero-tree-layer,
 html[data-hero-story="pending"] .hero-person-pose,
+html[data-hero-story="pending"] .hero-hairline,
 html[data-hero-story="pending"] .hero-char { opacity: 0; }
 html[data-hero-story="pending"] .hero-person-pose[data-paper-pose="planting"] { opacity: 1; }
 
@@ -189,12 +213,11 @@ html[data-hero-story="complete"] .hero-tree-layer { will-change: auto; }
 
 @media (max-width: 700px) {
   .hero--story h1 { padding-top: clamp(22px, 6cqw, 38px); }
-  .hero--story .hero-lead { font-size: clamp(16px, 4.8cqw, 24px); line-height: 1.5; }
+  .hero--story .hero-lead { line-height: 1.48; }
   .hero--story .hero-copy-line { display: block; }
-  .hero--story .hero-verb { font-size: clamp(44px, 12.6cqw, 76px); }
   .hero-scene {
     --hero-art-width: min(92cqw, 490px);
-    margin-top: 22px;
+    margin-top: 21px;
   }
   .hero--story .hero-scroll { display: none; }
   .town-section .town-art { height: auto; min-height: 260px; }
@@ -224,11 +247,14 @@ html[data-hero-story="complete"] .hero-tree-layer { will-change: auto; }
 @media print {
   .hero-panorama { clip-path: none !important; }
   .hero-copy-first { opacity: 0 !important; }
+  .hero-char,
+  .hero-hairline { transform: none !important; }
   .hero-tree-layer,
   .hero-person-pose,
   .hero-seed { opacity: 0 !important; }
   .hero-tree-layer[data-tree-stage="mature"] { transform: none !important; }
   .hero-char,
+  .hero-hairline,
   .hero-tree-layer[data-tree-stage="mature"],
   .hero-person-pose[data-paper-pose="resting"] { opacity: 1 !important; }
 }

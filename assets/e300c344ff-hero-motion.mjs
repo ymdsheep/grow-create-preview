@@ -25,32 +25,28 @@ export function treeScale(index,time){return Math.max(.00001,Math.min(treeHeight
 export const PLAYBACK_RATE=2;
 export const PLAYBACK_DURATION=DURATION/PLAYBACK_RATE;
 
-// Give the closing lead time to appear before the particle, verb and panorama begin.
-const CLOSING_LEAD_MS=1310;
-const closingLeadStart=TOWN.start-CLOSING_LEAD_MS*PLAYBACK_RATE;
-export const COPY_CHANGE=Object.freeze({start:closingLeadStart-320*PLAYBACK_RATE,end:closingLeadStart});
-export const COPY_START=Object.freeze({
- intro:500,
- opening:1450*PLAYBACK_RATE,
- closingLead:closingLeadStart,
- particle:TOWN.start,
- verb:TOWN.start
-});
-const COPY_END=Object.freeze({
- closingLead:TOWN.start,
- verb:TOWN.end
-});
-export const COPY_FADE_MS=290;
-const CLOSING_FADE_MS=650;
+// Let the second lead come into focus before the final verb and panorama begin.
+const closingLeadStart = TOWN.start - 1300 * PLAYBACK_RATE;
+export const COPY_EXIT = {
+ lead: { start: closingLeadStart - 550 * PLAYBACK_RATE, end: closingLeadStart - 90 * PLAYBACK_RATE },
+ verb: { start: closingLeadStart - 470 * PLAYBACK_RATE, end: closingLeadStart }
+};
+
+const leadFade = 290 * PLAYBACK_RATE;
+const closingFade = 650 * PLAYBACK_RATE;
+const COPY_PHASES = {
+ intro: { start: 500, fade: leadFade },
+ opening: { start: 1350 * PLAYBACK_RATE, end: 2080 * PLAYBACK_RATE, fade: 390 * PLAYBACK_RATE },
+ closingLead: { start: closingLeadStart, end: TOWN.start, fade: leadFade },
+ particle: { start: TOWN.start, fade: closingFade },
+ verb: { start: TOWN.start, end: TOWN.end, fade: closingFade }
+};
 
 export function characterTimings(phase, delays) {
  if (!delays.length) return [];
  const origin = delays[0];
- const closing = phase === 'particle' || phase === 'verb';
- const fade = (closing ? CLOSING_FADE_MS : COPY_FADE_MS) * PLAYBACK_RATE;
+ const { start: phaseStart, end: phaseEnd, fade } = COPY_PHASES[phase];
  const span = delays.at(-1) - origin;
- const phaseStart = COPY_START[phase];
- const phaseEnd = COPY_END[phase];
  const staggerScale = phaseEnd !== undefined && span > 0
   ? (phaseEnd - phaseStart - fade) / span
   : PLAYBACK_RATE;
