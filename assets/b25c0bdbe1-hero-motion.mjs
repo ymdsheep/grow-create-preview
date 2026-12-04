@@ -34,11 +34,20 @@ export const COPY_START=Object.freeze({
  verb:TOWN.start
 });
 export const COPY_FADE_MS=290;
-export function characterTimings(phase,delays){
- if(!delays.length)return[];
- const origin=delays[0];
- return delays.map(delay=>{
-  const start=COPY_START[phase]+(delay-origin)*PLAYBACK_RATE;
-  return{start,end:start+COPY_FADE_MS*PLAYBACK_RATE};
+const CLOSING_FADE_MS=650;
+
+export function characterTimings(phase, delays) {
+ if (!delays.length) return [];
+ const origin = delays[0];
+ const closing = phase === 'particle' || phase === 'verb';
+ const fade = (closing ? CLOSING_FADE_MS : COPY_FADE_MS) * PLAYBACK_RATE;
+ const span = delays.at(-1) - origin;
+ // Fit the stagger into the panorama window, leaving the final character time to fade in.
+ const staggerScale = phase === 'verb' && span > 0
+  ? (TOWN.end - TOWN.start - fade) / span
+  : PLAYBACK_RATE;
+ return delays.map(delay => {
+  const start = COPY_START[phase] + (delay - origin) * staggerScale;
+  return { start, end: start + fade };
  });
 }
